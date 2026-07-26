@@ -33,6 +33,11 @@ dnf5 -y install ublue-brew
 # Disable COPRs so they don't end up enabled on the final image:
 dnf5 -y copr disable ublue-os/packages
 
+dnf5 install -y --nogpgcheck --repofrompath 'terra,https://repos.fyralabs.com/terra$releasever' terra-release
+
+# A cross-platform, multi-language package manager
+dnf5 install -y pixi
+
 #### Make `ucore-brew` Systemd modifications (using example from Bluefin)
 #### https://github.com/ublue-os/bluefin/blob/5d0b3e67601f87fd3435f39c79d0582a299e566a/build_files/base/17-cleanup.sh#L18-L20
 
